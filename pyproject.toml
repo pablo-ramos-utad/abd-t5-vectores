@@ -1,0 +1,28 @@
+[project]
+name = "abd-t5-preguntale-a-los-apuntes"
+version = "1.0.0"
+description = "Tema 5 · Proyecto de clase · buscador semántico sobre Qdrant"
+requires-python = ">=3.12"
+dependencies = [
+    "qdrant-client>=1.12",
+    "sentence-transformers>=3.3",
+    "numpy>=2.1",
+    "torch>=2.5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.pytest.ini_options]
+python_files = ["*_test.py"]
+addopts = "-p no:cacheprovider"
+
+# En Linux y Windows, torch se instala desde el índice de CPU. Sin esto, en
+# Linux uv descarga la versión con CUDA: más de 2 GB que no hacen falta.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

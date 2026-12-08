@@ -1,0 +1,17 @@
+[
+  {"pregunta": "¿Qué dice realmente el teorema CAP cuando la red se parte?", "tema": "nosql", "evidencia": ["la partición no es opcional"]},
+  {"pregunta": "¿Qué significa que un sistema sea eventualmente consistente?", "tema": "nosql", "evidencia": ["todas las réplicas convergen"]},
+  {"pregunta": "¿Cuándo conviene anidar la información dentro del documento en lugar de usar $lookup?", "tema": "mongodb", "evidencia": ["anidar la información siempre que lo anidado no crezca sin límite"]},
+  {"pregunta": "¿Cómo sé si una consulta de MongoDB está usando un índice o recorre toda la colección?", "tema": "mongodb", "evidencia": ["`COLLSCAN` recorre la colección"]},
+  {"pregunta": "Un índice compuesto sobre dos campos, ¿sirve para filtrar solo por el segundo?", "tema": "mongodb", "evidencia": ["sirve para los **prefijos**"]},
+  {"pregunta": "¿Con qué comando de Redis leo un valor y renuevo su caducidad a la vez?", "tema": "redis", "evidencia": ["`GETEX`"]},
+  {"pregunta": "¿Por qué no se debe listar las claves con KEYS en producción?", "tema": "redis", "evidencia": ["recorre **todo** el espacio de claves"]},
+  {"pregunta": "¿Cómo ejecuto varias órdenes de Redis juntas como una transacción?", "tema": "redis", "evidencia": ["Los comandos se **encolan**"]},
+  {"pregunta": "¿Qué orden bloqueante saca de la cola el elemento de mayor prioridad y espera si está vacía?", "tema": "redis", "evidencia": ["son sus versiones **bloqueantes**"]},
+  {"pregunta": "¿Qué pasa con MERGE si el patrón incluye propiedades que no coinciden con el nodo existente?", "tema": "neo4j", "evidencia": ["`MERGE` considera el patrón completo"]},
+  {"pregunta": "¿Cómo encuentro el camino más corto entre dos personas del grafo?", "tema": "neo4j", "evidencia": ["`shortestPath` devuelve **un** camino mínimo"]},
+  {"pregunta": "¿Qué operador del plan de ejecución indica que la consulta recorre el grafo entero?", "tema": "neo4j", "evidencia": ["`AllNodesScan`"]},
+  {"pregunta": "¿Cuántas réplicas tienen que responder con el nivel de consistencia QUORUM?", "tema": "cassandra", "evidencia": ["floor(RF / 2) + 1"]},
+  {"pregunta": "¿Qué ocurre internamente cuando se borra un dato en Cassandra?", "tema": "cassandra", "evidencia": ["Un borrado es también una escritura"]},
+  {"pregunta": "¿Por qué no hay que usar ALLOW FILTERING en una consulta?", "tema": "cassandra", "evidencia": ["nunca en producción"]}
+]
